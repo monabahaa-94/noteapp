@@ -1,0 +1,18 @@
+<div class="p-5">
+  <h2 class="text-center text-2xl">Add your note</h2>
+  <form [formGroup]="noteform" (ngSubmit)="submitform()">
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Title</mat-label>
+      <!-- ربط عادي بـ ngModel -->
+      <input matInput formControlName="title" />
+    </mat-form-field>
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Note</mat-label>
+      <!-- ربط عادي بـ ngModel -->
+      <input matInput formControlName="content" />
+    </mat-form-field>
+    <button class="mb-4 bg-fuchsia-500!" matButton="filled">
+      {{ data?._id ? 'Update' : 'Add' }}
+    </button>
+  </form>
+</div>

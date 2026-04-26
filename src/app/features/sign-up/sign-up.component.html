@@ -1,0 +1,126 @@
+<section class="bg-white p-4 flex items-center justify-center h-screen">
+  <div class="container mx-auto grid sm:grid-cols-12 shadow w-1/2">
+    <div class="col-span-6 flex items-center justify-start ps-2">
+      <form [formGroup]="signupform" (ngSubmit)="submitform()">
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-solid fa-user"></i>
+            Name</mat-label
+          >
+          <input type="text" formControlName="name" matInput />
+        </mat-form-field>
+        @if (signupform.get('name')?.errors && signupform.get('name')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+          role="alert"
+        >
+          <div>
+            <ul class="mt-1.5 list-disc list-inside">
+              <li>Input is required</li>
+              <li>Input should be more than or equal 2 characters</li>
+              <li>Input should be less than or equal 20 characters</li>
+            </ul>
+          </div>
+        </div>
+        }
+
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-solid fa-envelope"></i>
+            Email</mat-label
+          >
+          <input type="email" formControlName="email" matInput />
+        </mat-form-field>
+        @if (signupform.get('email')?.errors && signupform.get('email')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+          role="alert"
+        >
+          <div>
+            <ul class="mt-1.5 list-disc list-inside">
+              <li>Input is required</li>
+              <li>Enter valid email</li>
+            </ul>
+          </div>
+        </div>
+        }
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-solid fa-lock"></i>
+            Password</mat-label
+          >
+          <input type="password" formControlName="password" matInput />
+        </mat-form-field>
+        @if (signupform.get('password')?.errors && signupform.get('password')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+          role="alert"
+        >
+          <div>
+            <ul class="mt-1.5 list-disc list-inside">
+              <li>Input is required</li>
+              <li>Custom field should match the pattern (capital letter and 3 numbers)</li>
+            </ul>
+          </div>
+        </div>
+        }
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-solid fa-phone"></i>
+            Phone</mat-label
+          >
+          <input type="tel" formControlName="phone" matInput />
+        </mat-form-field>
+        @if (signupform.get('phone')?.errors && signupform.get('phone')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+          role="alert"
+        >
+          <div>
+            <ul class="mt-1.5 list-disc list-inside">
+              <li>Input is required</li>
+              <li>Egypt phone number only valid</li>
+            </ul>
+          </div>
+        </div>
+        }
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-solid fa-globe"></i>
+            Age</mat-label
+          >
+          <input type="number" formControlName="age" matInput />
+        </mat-form-field>
+        @if (signupform.get('age')?.errors && signupform.get('age')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+          role="alert"
+        >
+          <div>
+            <ul class="mt-1.5 list-disc list-inside">
+              <li>Input is required</li>
+              <li>Input should be more than or equal 12 characters</li>
+              <li>Input should be less than or equal 99 characters</li>
+            </ul>
+          </div>
+        </div>
+        }
+        <div class="flex justify-center items-center">
+          <button class="mb-4 bg-fuchsia-500!" matButton="filled">
+            Sign Up @if (isloading) {<i class="fa-solid fa-circle-notch animate-spin"></i>}
+          </button>
+        </div>
+        @if (msg) {
+        <p class="bg-red-800 text-black text-center p-2 text-3xl">{{ msg }}</p>
+        }
+      </form>
+    </div>
+    <div class="col-span-6 flex flex-col items-center justify-center">
+      <img src="/images/signup-image.jpg" alt="signup-image" class="w-[70%]" />
+      <p>
+        Already have an account?
+        <span class="text-sky-400 mt-3 cursor-pointer" routerLink="/sign-in">Signin</span>
+      </p>
+    </div>
+  </div>
+</section>

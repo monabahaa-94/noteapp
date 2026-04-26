@@ -1,0 +1,50 @@
+<section class="grid sm:grid-cols-12 h-screen">
+  <div class="sm:col-span-2">
+    <app-side-navbar></app-side-navbar>
+  </div>
+  <div class="bg-amber-200 sm:col-span-10 p-6">
+    <ul class="flex justify-between items-center p-8 bg-blue-950 rounded-2xl mb-2">
+      <li>
+        <button
+          class="text-white p-2 cursor-pointer rounded-xl border border-white"
+          (click)="addnote()"
+        >
+          Add
+        </button>
+      </li>
+      <li>
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-brands fa-searchengin"></i>
+            Search</mat-label
+          >
+          <input type="search" [(ngModel)]="searchinput" matInput />
+        </mat-form-field>
+      </li>
+    </ul>
+    <div class="grid sm:grid-cols-3 gap-6">
+      @for (item of usernotes|search:searchinput; track item._id) {
+      <mat-card class="example-card w-60" appearance="outlined">
+        <mat-card-header>
+          <div mat-card-avatar class="example-header-image"></div>
+          <mat-card-subtitle> Created At: {{ item.createdAt | date }}</mat-card-subtitle>
+          <mat-card-title>Title: {{ item.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>Content: {{ item.content }}</p>
+        </mat-card-content>
+        <mat-card-actions class="block">
+          <div class="flex justify-between items-center w-full">
+            <button matButton (click)="deleteanote(item._id, $index)">
+              <i class="fa-solid fa-trash text-3xl" style="color: #fc0000"></i>
+            </button>
+            <button matButton (click)="updatenote(item, $index)">
+              <i class="fa-solid fa-file-pen text-3xl" style="color: #1e11d4"></i>
+            </button>
+          </div>
+        </mat-card-actions>
+      </mat-card>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+<section class="bg-white p-4 flex items-center justify-center h-screen">
+  <div class="container mx-auto grid sm:grid-cols-12 shadow w-1/2">
+    <div class="col-span-6 flex items-center justify-start ps-2">
+      <form [formGroup]="signinform" (ngSubmit)="submitform()">
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-solid fa-envelope"></i>
+            Email</mat-label
+          >
+          <input type="email" formControlName="email" matInput />
+        </mat-form-field>
+        @if (signinform.get('email')?.errors && signinform.get('email')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+          role="alert"
+        >
+          <div>
+            <ul class="mt-1.5 list-disc list-inside">
+              <li>Input is required</li>
+              <li>Enter valid email</li>
+            </ul>
+          </div>
+        </div>
+        }
+        <mat-form-field class="w-full">
+          <mat-label>
+            <i class="fa-solid fa-lock"></i>
+            Password</mat-label
+          >
+          <input type="password" formControlName="password" matInput />
+        </mat-form-field>
+        @if (signinform.get('password')?.errors && signinform.get('password')?.touched) {
+        <div
+          class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+          role="alert"
+        >
+          <div>
+            <ul class="mt-1.5 list-disc list-inside">
+              <li>Input is required</li>
+              <li>Custom field should match the pattern (capital letter and 3 numbers)</li>
+            </ul>
+          </div>
+        </div>
+        }
+
+        <div class="flex justify-center items-center">
+          <button class="mb-4 bg-fuchsia-500!" matButton="filled">
+            Sign In @if (isloading) {<i class="fa-solid fa-circle-notch animate-spin"></i>}
+          </button>
+        </div>
+        @if (msg) {
+        <p class="bg-red-800 text-black text-center p-2 text-3xl">{{ msg }}</p>
+        }
+      </form>
+    </div>
+    <div class="col-span-6 flex items-center justify-center">
+      <div class="flex flex-col justify-center items-center">
+        <img src="/images/signin-image.jpg" alt="signin-image" class="w-[70%]" />
+        <div class="text-center m-4">
+          <h2 class="text-2xl mb-2">Login with</h2>
+          <ul class="flex justify-center items-center">
+            <li>
+              <i class="fa-brands fa-facebook facebookIcon text-4xl text-blue-500"></i>
+            </li>
+            <li><i class="fa-brands fa-twitter twitterIcon text-4xl text-sky-500"></i></li>
+            <li><i class="fa-brands fa-google-plus-g googleIcon text-4xl text-red-500"></i></li>
+          </ul>
+          <p>
+            Don't have an account?
+            <span class="text-sky-400 cursor-pointer mt-3" routerLink="/sign-up">Signup</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
